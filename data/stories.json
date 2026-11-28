@@ -26,7 +26,10 @@
     "original_pages": "1–15",
     "pdf_pages": "27–45",
     "source_edition": "Folk-Tales of Bengal (Macmillan, 1912)",
-    "download_pdf": "assets/downloads/cob-001-01-life-secret.pdf"
+    "download_pdf": "assets/downloads/cob-001-01-life-secret.pdf",
+    "thumbnail_width": 552,
+    "thumbnail_height": 800,
+    "thumbnail_image": "assets/thumbnails/cob-001-01-01.webp"
   },
   {
     "id": "COB-001-02",
@@ -55,7 +58,10 @@
     "original_pages": "16–50",
     "pdf_pages": "46–88",
     "source_edition": "Folk-Tales of Bengal (Macmillan, 1912)",
-    "download_pdf": "assets/downloads/cob-001-02-phakir-chand.pdf"
+    "download_pdf": "assets/downloads/cob-001-02-phakir-chand.pdf",
+    "thumbnail_width": 570,
+    "thumbnail_height": 800,
+    "thumbnail_image": "assets/thumbnails/cob-001-02-01.webp"
   },
   {
     "id": "COB-001-03",
@@ -84,7 +90,10 @@
     "original_pages": "51–60",
     "pdf_pages": "89–102",
     "source_edition": "Folk-Tales of Bengal (Macmillan, 1912)",
-    "download_pdf": "assets/downloads/cob-001-03-indigent-brahman.pdf"
+    "download_pdf": "assets/downloads/cob-001-03-indigent-brahman.pdf",
+    "thumbnail_width": 570,
+    "thumbnail_height": 800,
+    "thumbnail_image": "assets/thumbnails/cob-001-03-01.webp"
   },
   {
     "id": "COB-001-04",
@@ -112,7 +121,10 @@
     "original_pages": "61–88",
     "pdf_pages": "103–138",
     "source_edition": "Folk-Tales of Bengal (Macmillan, 1912)",
-    "download_pdf": "assets/downloads/cob-001-04-rakshasas.pdf"
+    "download_pdf": "assets/downloads/cob-001-04-rakshasas.pdf",
+    "thumbnail_width": 562,
+    "thumbnail_height": 800,
+    "thumbnail_image": "assets/thumbnails/cob-001-04-01.webp"
   },
   {
     "id": "COB-001-05",
@@ -141,7 +153,10 @@
     "original_pages": "89–103",
     "pdf_pages": "139–161",
     "source_edition": "Folk-Tales of Bengal (Macmillan, 1912)",
-    "download_pdf": "assets/downloads/cob-001-05-swet-basanta.pdf"
+    "download_pdf": "assets/downloads/cob-001-05-swet-basanta.pdf",
+    "thumbnail_width": 575,
+    "thumbnail_height": 800,
+    "thumbnail_image": "assets/thumbnails/cob-001-05-01.webp"
   },
   {
     "id": "COB-001-06",
@@ -170,7 +185,10 @@
     "original_pages": "104–112",
     "pdf_pages": "162–174",
     "source_edition": "Folk-Tales of Bengal (Macmillan, 1912)",
-    "download_pdf": "assets/downloads/cob-001-06-evil-eye-of-sani.pdf"
+    "download_pdf": "assets/downloads/cob-001-06-evil-eye-of-sani.pdf",
+    "thumbnail_width": 552,
+    "thumbnail_height": 800,
+    "thumbnail_image": "assets/thumbnails/cob-001-06-01.webp"
   },
   {
     "id": "COB-001-07",
@@ -199,7 +217,10 @@
     "original_pages": "113–118",
     "pdf_pages": "175–184",
     "source_edition": "Folk-Tales of Bengal (Macmillan, 1912)",
-    "download_pdf": "assets/downloads/cob-001-07-seven-mothers.pdf"
+    "download_pdf": "assets/downloads/cob-001-07-seven-mothers.pdf",
+    "thumbnail_width": 558,
+    "thumbnail_height": 800,
+    "thumbnail_image": "assets/thumbnails/cob-001-07-01.webp"
   },
   {
     "id": "COB-001-08",
@@ -228,7 +249,10 @@
     "original_pages": "119–131",
     "pdf_pages": "185–201",
     "source_edition": "Folk-Tales of Bengal (Macmillan, 1912)",
-    "download_pdf": "assets/downloads/cob-001-08-prince-sobur.pdf"
+    "download_pdf": "assets/downloads/cob-001-08-prince-sobur.pdf",
+    "thumbnail_width": 558,
+    "thumbnail_height": 800,
+    "thumbnail_image": "assets/thumbnails/cob-001-08-01.webp"
   },
   {
     "id": "COB-001-09",
@@ -256,7 +280,10 @@
     "original_pages": "132–139",
     "pdf_pages": "202–213",
     "source_edition": "Folk-Tales of Bengal (Macmillan, 1912)",
-    "download_pdf": "assets/downloads/cob-001-09-origin-of-opium.pdf"
+    "download_pdf": "assets/downloads/cob-001-09-origin-of-opium.pdf",
+    "thumbnail_width": 600,
+    "thumbnail_height": 414,
+    "thumbnail_image": "assets/thumbnails/cob-001-09-01.webp"
   },
   {
     "id": "COB-001-10",
@@ -284,7 +311,10 @@
     "original_pages": "140–151",
     "pdf_pages": "214–233",
     "source_edition": "Folk-Tales of Bengal (Macmillan, 1912)",
-    "download_pdf": "assets/downloads/cob-001-10-strike-but-hear.pdf"
+    "download_pdf": "assets/downloads/cob-001-10-strike-but-hear.pdf",
+    "thumbnail_width": 600,
+    "thumbnail_height": 429,
+    "thumbnail_image": "assets/thumbnails/cob-001-10-01.webp"
   },
   {
     "id": "COB-001-11",
@@ -313,7 +343,10 @@
     "original_pages": "152–172",
     "pdf_pages": "234–262",
     "source_edition": "Folk-Tales of Bengal (Macmillan, 1912)",
-    "download_pdf": "assets/downloads/cob-001-11-two-thieves.pdf"
+    "download_pdf": "assets/downloads/cob-001-11-two-thieves.pdf",
+    "thumbnail_width": 600,
+    "thumbnail_height": 417,
+    "thumbnail_image": "assets/thumbnails/cob-001-11-01.webp"
   },
   {
     "id": "COB-001-12",
@@ -341,7 +374,10 @@
     "original_pages": "173–177",
     "pdf_pages": "263–271",
     "source_edition": "Folk-Tales of Bengal (Macmillan, 1912)",
-    "download_pdf": "assets/downloads/cob-001-12-ghost-brahman.pdf"
+    "download_pdf": "assets/downloads/cob-001-12-ghost-brahman.pdf",
+    "thumbnail_width": 600,
+    "thumbnail_height": 419,
+    "thumbnail_image": "assets/thumbnails/cob-001-12-01.webp"
   },
   {
     "id": "COB-001-13",
@@ -370,7 +406,10 @@
     "original_pages": "178–187",
     "pdf_pages": "272–285",
     "source_edition": "Folk-Tales of Bengal (Macmillan, 1912)",
-    "download_pdf": "assets/downloads/cob-001-13-man-who-wished-to-be-perfect.pdf"
+    "download_pdf": "assets/downloads/cob-001-13-man-who-wished-to-be-perfect.pdf",
+    "thumbnail_width": 600,
+    "thumbnail_height": 418,
+    "thumbnail_image": "assets/thumbnails/cob-001-13-01.webp"
   },
   {
     "id": "COB-001-14",
@@ -398,7 +437,10 @@
     "original_pages": "188–191",
     "pdf_pages": "286–293",
     "source_edition": "Folk-Tales of Bengal (Macmillan, 1912)",
-    "download_pdf": "assets/downloads/cob-001-14-ghostly-wife.pdf"
+    "download_pdf": "assets/downloads/cob-001-14-ghostly-wife.pdf",
+    "thumbnail_width": 566,
+    "thumbnail_height": 800,
+    "thumbnail_image": "assets/thumbnails/cob-001-14-01.webp"
   },
   {
     "id": "COB-001-15",
@@ -427,6 +469,9 @@
     "original_pages": "192–199",
     "pdf_pages": "294–305",
     "source_edition": "Folk-Tales of Bengal (Macmillan, 1912)",
-    "download_pdf": "assets/downloads/cob-001-15-brahmadaitya.pdf"
+    "download_pdf": "assets/downloads/cob-001-15-brahmadaitya.pdf",
+    "thumbnail_width": 600,
+    "thumbnail_height": 417,
+    "thumbnail_image": "assets/thumbnails/cob-001-15-01.webp"
   }
 ]

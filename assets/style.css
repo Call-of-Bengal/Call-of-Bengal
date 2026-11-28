@@ -78,3 +78,7 @@
 @media(max-width:400px){.exchange-cover-placeholder{width:29%}.exchange-cover-placeholder small{font-size:7px}.contributor-overlay{padding:10px}.contributor-dialog{max-height:94vh}}
 
 .exchange-byline .bn{display:inline;font-size:11px;margin:0 5px 0 2px}
+
+/* Inline reading-note return targets */
+.note-ref{scroll-margin-top:24px}
+.note-ref:target{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}

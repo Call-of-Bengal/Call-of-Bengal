@@ -2,68 +2,97 @@
 const target=document.getElementById('records');
 const featured=document.getElementById('featured-records');
 if(!target&&!featured)return;
+const list=target||featured;
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const genres={fantasy:['판타지·모험','রূপকথা ও অভিযান'],horror:['공포·미스터리','ভৌতিক ও রহস্য'],romance:['로맨스·가족','প্রেম ও পরিবার'],moral:['교훈·풍자','নীতিকথা ও ব্যঙ্গ']};
 const allowed=new Set(['all',...Object.keys(genres)]);
 const input=document.getElementById('archive-search');
 const buttons=[...document.querySelectorAll('[data-genre]')];
 const count=document.getElementById('result-count');
-const empty=document.getElementById('empty-state');
+const empty=document.getElementById(target?'empty-state':'featured-empty');
 const noResults=document.getElementById('no-results');
 const error=document.getElementById(target?'archive-error':'featured-error');
-let stories=[],failed=false;
+const loading=document.getElementById('story-loading');
+let stories=[],status='loading',genre='all',restoreY=null,loadVersion=0;
 function stateFromURL(){
  if(!input)return;
  const params=new URLSearchParams(location.search);
  input.value=params.get('q')||'';
  const g=params.get('genre');genre=allowed.has(g)?g:'all';
+ const y=params.get('scroll');restoreY=y!==null&&/^\d{1,8}$/.test(y)?Number(y):null;
 }
-let genre='all';stateFromURL();
+stateFromURL();
 function syncURL(){
  if(!input)return;
  const url=new URL(location.href);const q=input.value.trim();
  if(q)url.searchParams.set('q',q);else url.searchParams.delete('q');
  if(genre!=='all')url.searchParams.set('genre',genre);else url.searchParams.delete('genre');
- history.replaceState(null,'',url.pathname+url.search+url.hash);
+ url.searchParams.delete('scroll');restoreY=null;
+ history.replaceState(history.state,'',url.pathname+url.search+url.hash);
+}
+function detailURL(s){
+ if(!target)return s.url;
+ const params=new URLSearchParams({from:'archive'});
+ const q=input.value.trim();if(q)params.set('q',q);
+ if(genre!=='all')params.set('genre',genre);
+ return s.url+'?'+params.toString();
 }
 function card(s){
- const g=genres[s.genre]||['민담','লোককথা'];
- const image=(typeof s.cover_image==='string'&&/^assets\/illustrations\/[a-zA-Z0-9_-]+\.webp$/.test(s.cover_image))?`<a class="record-cover" href="${esc(s.url)}" aria-label="${esc(s.title_ko)} 자세히 보기"><img src="${esc(s.cover_image)}" alt="${esc(s.title_ko)} 원전 삽화" loading="lazy"/></a>`:'';
+ const g=genres[s.genre]||['민담','লোককথা'];const url=esc(detailURL(s));
+ const valid=typeof s.thumbnail_image==='string'&&/^assets\/thumbnails\/[a-zA-Z0-9_-]+\.webp$/.test(s.thumbnail_image);
+ const w=Number(s.thumbnail_width),h=Number(s.thumbnail_height);
+ const size=Number.isInteger(w)&&w>0&&Number.isInteger(h)&&h>0?` width="${w}" height="${h}"`:'';
+ const image=valid?`<a class="record-cover" href="${url}" aria-label="${esc(s.title_ko)} 자세히 보기"><img src="${esc(s.thumbnail_image)}" alt="${esc(s.title_ko)} 원전 삽화"${size} loading="lazy" decoding="async"/></a>`:'';
  const titleSecond=s.title_original?`<span class="record-original" lang="en">${esc(s.title_original)}</span>`:(s.title_bn?`<span class="bn" lang="bn">${esc(s.title_bn)}</span>`:'');
- return `<article class="record">${image}<div class="record-copy"><a href="${esc(s.url)}"><h3>${esc(s.title_ko)}${titleSecond}</h3></a><p class="record-meta">${esc(g[0])}<span class="bn" lang="bn">${esc(g[1])}</span></p>${s.summary_ko?`<p class="record-desc">${esc(s.summary_ko)}</p>`:''}</div></article>`;
+ return `<article class="record">${image}<div class="record-copy"><a href="${url}"><h3>${esc(s.title_ko)}${titleSecond}</h3></a><p class="record-meta">${esc(g[0])}<span class="bn" lang="bn">${esc(g[1])}</span></p>${s.summary_ko?`<p class="record-desc">${esc(s.summary_ko)}</p>`:''}</div></article>`;
 }
 function render(){
- if(featured){
-  const normal=document.getElementById('featured-empty');
-  featured.hidden=failed||stories.length===0;normal.hidden=failed||stories.length>0;error.hidden=!failed;
-  featured.innerHTML=failed?'':stories.slice(0,4).map(card).join('');return;
- }
- error.hidden=!failed;
- empty.hidden=failed||stories.length!==0;
- noResults.hidden=true;
- if(failed){target.hidden=true;target.innerHTML='';count.textContent='불러오기 실패 · লোড করা যায়নি';}
- else{
-  const q=input.value.trim().toLocaleLowerCase();
-  const selected=stories.filter(s=>(genre==='all'||s.genre===genre)&&[s.title_ko,s.title_original,s.title_bn,s.summary_ko,s.summary_bn,s.collector_ko,s.collector_bn,...(Array.isArray(s.tags)?s.tags:[])].join(' ').toLocaleLowerCase().includes(q));
-  target.innerHTML=selected.map(card).join('');target.hidden=!selected.length;
-  noResults.hidden=stories.length===0||selected.length!==0;
-  count.textContent=`${selected.length}건 · ${selected.length.toLocaleString('bn-BD')}টি গল্প`;
+ const ready=status==='ready';
+ loading.hidden=status!=='loading';error.hidden=status!=='error';
+ empty.hidden=!ready||stories.length!==0;
+ if(noResults)noResults.hidden=true;
+ list.setAttribute('aria-busy',String(status==='loading'));
+ list.hidden=true;list.innerHTML='';
+ if(count)count.textContent=status==='loading'?'불러오는 중… · লোড হচ্ছে…':status==='error'?'불러오기 실패 · লোড করা যায়নি':'';
+ if(ready){
+  const q=input?input.value.trim().toLocaleLowerCase():'';
+  const selected=featured?stories.slice(0,4):stories.filter(s=>(genre==='all'||s.genre===genre)&&[s.title_ko,s.title_original,s.title_bn,s.summary_ko,s.summary_bn,s.collector_ko,s.collector_bn,...(Array.isArray(s.tags)?s.tags:[])].join(' ').toLocaleLowerCase().includes(q));
+  list.innerHTML=selected.map(card).join('');list.hidden=!selected.length;
+  if(noResults)noResults.hidden=stories.length===0||selected.length!==0;
+  if(count)count.textContent=`${selected.length}건 · ${selected.length.toLocaleString('bn-BD')}টি গল্প`;
  }
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.genre===genre)));
 }
+async function restoreScroll(){
+ if(restoreY===null||status!=='ready')return;
+ const y=restoreY;
+ if(document.fonts)await document.fonts.ready;
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+ if(restoreY!==y)return;
+ window.scrollTo({top:y,behavior:'instant'});
+ restoreY=null;
+ const url=new URL(location.href);url.searchParams.delete('scroll');history.replaceState(history.state,'',url.pathname+url.search+url.hash);
+}
 async function load(){
+ const version=++loadVersion;status='loading';render();
  try{
   const r=await fetch('data/stories.json',{cache:'no-cache'});
   if(!r.ok)throw new Error('HTTP '+r.status);
   const data=await r.json();if(!Array.isArray(data))throw new Error('Invalid story list');
+  if(version!==loadVersion)return;
   stories=data.filter(s=>s&&s.published===true&&typeof s.title_ko==='string'&&typeof s.title_bn==='string'&&typeof s.url==='string'&&/^stories\/[a-zA-Z0-9_/-]+\.html$/.test(s.url));
-  failed=false;
- }catch(e){failed=true;stories=[];console.error('Call of Bengal: story data unavailable',e)}
- render();
+  status='ready';
+ }catch(e){if(version!==loadVersion)return;status='error';stories=[];console.error('Call of Bengal: story data unavailable',e)}
+ render();restoreScroll();
+}
+// Capture the current list position just before navigation, including keyboard and middle-click.
+if(target){
+ const remember=e=>{const a=e.target.closest('a[href]');if(!a||!target.contains(a))return;const url=new URL(a.getAttribute('href'),location.href);if(url.searchParams.get('from')!=='archive')return;url.searchParams.set('scroll',String(Math.max(0,Math.round(window.scrollY))));a.href=url.href;};
+ ['pointerdown','click','auxclick','contextmenu'].forEach(type=>target.addEventListener(type,remember));
 }
 buttons.forEach(b=>b.addEventListener('click',()=>{genre=b.dataset.genre;syncURL();render()}));
 if(input)input.addEventListener('input',()=>{syncURL();render()});
-window.addEventListener('popstate',()=>{stateFromURL();render()});
+window.addEventListener('popstate',()=>{stateFromURL();render();restoreScroll()});
 document.querySelectorAll('[data-retry]').forEach(b=>b.addEventListener('click',load));
 load();
 })();
