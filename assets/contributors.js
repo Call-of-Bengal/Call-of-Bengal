@@ -7,7 +7,11 @@ const isPage=value=>typeof value==='string'&&/^exchange-stories\/[a-zA-Z0-9_-]+\
 const safeURL=value=>typeof value==='string'&&/^https?:\/\/[^\s]+$/i.test(value);
 const regions={korea:['한국','কোরিয়া'],bengal:['벵골','বাংলা']};
 const columns={korea:document.getElementById('korea-contributors'),bengal:document.getElementById('bengal-contributors')};
-let authors=new Map(),stories=[],trigger=null,current=null;
+const grid=document.getElementById('contributors-grid');
+const listArea=document.getElementById('contributors-list-area');
+const loading=document.getElementById('contributors-loading');
+const error=document.getElementById('contributors-error');
+let authors=new Map(),stories=[],trigger=null,current=null,status='loading',loadVersion=0;
 function authorItems(region){const list=[...authors.values()].filter(a=>a.region===region).sort((a,b)=>a.name_ko.localeCompare(b.name_ko,'ko'));const ul=columns[region];
  ul.innerHTML=list.map(a=>`<li><button type="button" class="contributor-open" data-author="${escapeHTML(a.id)}"><span>${escapeHTML(a.name_ko)}</span>${a.name_original?`<span class="contributor-list-original" lang="${a.original_language==='bn'?'bn':a.original_language==='ko'?'ko':'und'}">${escapeHTML(a.name_original)}</span>`:''}<span class="contributor-chevron" aria-hidden="true">↗</span></button></li>`).join('');
  document.getElementById(region+'-empty').hidden=list.length!==0;
@@ -30,20 +34,40 @@ function open(id,source,editURL=true){const a=authors.get(id);if(!a)return;
  if(editURL)history.replaceState(null,'',urlWithAuthor(id));
 }
 function hide(editURL=true){if(overlay.hidden)return;overlay.hidden=true;document.body.classList.remove('dialog-open');current=null;if(editURL)history.replaceState(null,'',urlWithAuthor(null));if(trigger&&typeof trigger.focus==='function'&&document.contains(trigger))trigger.focus();trigger=null;}
-function sync(){const id=new URLSearchParams(location.search).get('author');if(id&&authors.has(id))open(id,null,false);else hide(false);}
+function sync(){if(status!=='ready')return;const id=new URLSearchParams(location.search).get('author');if(id&&authors.has(id))open(id,null,false);else hide(false);}
 function trap(event){if(overlay.hidden)return;if(event.key==='Escape'){event.preventDefault();hide();return;}if(event.key!=='Tab')return;
  const els=[...dialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>el.getClientRects().length);
  if(!els.length)return;const first=els[0],last=els[els.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
 }
-async function load(){try{
+function render(){
+ const ready=status==='ready';
+ loading.hidden=status!=='loading';error.hidden=status!=='error';
+ grid.hidden=!ready;
+ if(ready){authorItems('korea');authorItems('bengal');}
+ else{
+  Object.entries(columns).forEach(([region,ul])=>{
+   ul.replaceChildren();
+   document.getElementById(region+'-empty').hidden=true;
+   document.getElementById(region+'-total').textContent='';
+  });
+  hide(false);
+ }
+ listArea.setAttribute('aria-busy',String(status==='loading'));
+ if(ready)sync();
+}
+async function load(){
+ const version=++loadVersion;status='loading';render();
+ try{
  const [authorsRes,storiesRes]=await Promise.all([fetch('data/contributors.json',{cache:'no-cache'}),fetch('data/exchange-stories.json',{cache:'no-cache'})]);
  if(!authorsRes.ok||!storiesRes.ok)throw new Error('Data fetch failed');
  const [a,s]=await Promise.all([authorsRes.json(),storiesRes.json()]);if(!Array.isArray(a)||!Array.isArray(s))throw new Error('Data must be arrays');
+ if(version!==loadVersion)return;
  authors=new Map(a.filter(x=>x&&x.published===true&&typeof x.id==='string'&&typeof x.name_ko==='string'&&regions[x.region]).map(x=>[x.id,x]));
  stories=s.filter(x=>x&&x.published===true&&typeof x.title_ko==='string'&&isPage(x.url)&&authors.has(x.author_id));
- document.getElementById('contributors-error').hidden=true;document.getElementById('contributors-grid').hidden=false;
- authorItems('korea');authorItems('bengal');sync();
- }catch(e){console.error('Call of Bengal contributors:',e);document.getElementById('contributors-error').hidden=false;document.getElementById('contributors-grid').hidden=true;hide(false);}}
+ status='ready';
+ }catch(e){if(version!==loadVersion)return;status='error';authors=new Map();stories=[];console.error('Call of Bengal contributors:',e);}
+ render();
+}
 Object.values(columns).forEach(ul=>ul.addEventListener('click',e=>{const btn=e.target.closest('button[data-author]');if(btn)open(btn.dataset.author,btn);}));
 close.addEventListener('click',()=>hide());overlay.addEventListener('click',e=>{if(e.target===overlay)hide()});document.addEventListener('keydown',trap);window.addEventListener('popstate',sync);
 document.getElementById('contributors-retry').addEventListener('click',load);load();
