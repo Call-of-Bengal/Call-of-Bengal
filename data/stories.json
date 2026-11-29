@@ -685,5 +685,41 @@
     "thumbnail_width": 563,
     "thumbnail_height": 800,
     "thumbnail_image": "assets/thumbnails/cob-001-22-01.webp"
+  },
+  {
+    "id": "COB-002-01",
+    "published": true,
+    "source_id": "COB-002",
+    "title_ko": "칼라바티 공주",
+    "title_original": "কলাবতী রাজকন্যা",
+    "title_bn": "কলাবতী রাজকন্যা",
+    "genre": "fantasy",
+    "summary_ko": "원숭이와 올빼미의 모습으로 태어나 궁에서 쫓겨난 두 왕자는 칼라바티 공주의 나라로 향한다. 다섯 형제의 배신과 기이한 시험을 넘어 진주 꽃과 마법의 북을 얻을 수 있을까?",
+    "summary_bn": "",
+    "collector_ko": "Dakshinaranjan Mitra Majumdar",
+    "tags": [
+      "칼라바티",
+      "부툼",
+      "붓두",
+      "진주 꽃",
+      "마법의 북",
+      "왕자",
+      "올빼미",
+      "원숭이",
+      "변신",
+      "Kalabati",
+      "ভূতুম",
+      "বুদ্ধু"
+    ],
+    "url": "stories/cob-002-01.html",
+    "cover_image": "assets/illustrations/cob-002-01-08.webp",
+    "illustration_count": 11,
+    "original_pages": "13–44",
+    "pdf_pages": "18–49",
+    "source_edition": "Thakurmar Jhuli (bdnews24.com Arts e-book, 2011)",
+    "download_pdf": "assets/downloads/cob-002-01-kalabati-princess.pdf",
+    "thumbnail_width": 239,
+    "thumbnail_height": 187,
+    "thumbnail_image": "assets/thumbnails/cob-002-01-08.webp"
   }
 ]
